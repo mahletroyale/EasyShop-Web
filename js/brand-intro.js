@@ -1,26 +1,10 @@
-// Remember whether the customer has already visited EasyShop
-const introKey = "easyshop-intro-seen-v1";
-
-function isFirstVisit() {
-    try {
-        if (localStorage.getItem(introKey)) {
-            return false;
-        }
-
-        localStorage.setItem(introKey, "true");
-        return true;
-
-    } catch (error) {
-        return false;
-    }
-}
-
 // Respect customers who prefer reduced motion
 const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches;
 
-if (!reducedMotion && isFirstVisit()) {
+// Play the introduction on every page load
+if (!reducedMotion) {
     document.documentElement.classList.add("show-brand-intro");
 
     document.addEventListener("DOMContentLoaded", playBrandIntro);
