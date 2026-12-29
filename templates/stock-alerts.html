@@ -1,0 +1,79 @@
+<section class="cart-products">
+
+    <h1>Notifications</h1>
+
+    <h3>Stock Notifications</h3>
+
+    <p>{{emptyMessage}}</p>
+
+    {{#alerts}}
+
+    <article class="shopping-bag-item stock-alert-row">
+
+        <img src="images/products/{{imageUrl}}"
+             class="cart-product-image"
+             alt="">
+
+        <div class="cart-product-details">
+
+            <h4 class="stock-alert-name"></h4>
+
+            <p>{{stockMessage}}</p>
+
+        </div>
+
+        <button type="button"
+                class="header-button"
+                onclick="stockAlertService.dismiss({{alertId}})">
+            Dismiss
+        </button>
+
+    </article>
+
+    {{/alerts}}
+
+    <hr>
+
+    <h3>Return Updates</h3>
+
+    <p>{{returnEmptyMessage}}</p>
+
+    {{#returnUpdates}}
+
+    <article class="shopping-bag-item return-update-row">
+
+        <img src="images/products/{{productImageUrl}}"
+             class="cart-product-image"
+             alt="">
+
+        <div class="cart-product-details">
+
+            <h4 class="return-update-name"></h4>
+
+            <span class="return-badge {{returnStatusClass}}">
+                {{returnStatus}}
+            </span>
+
+            <span class="return-badge return-pending {{newVisibility}}">
+                New
+            </span>
+
+            <p class="mt-2">{{decisionMessage}}</p>
+
+            <small class="text-muted">
+                {{reviewDateDisplay}}
+            </small>
+
+        </div>
+
+        <button type="button"
+                class="header-button {{readVisibility}}"
+                onclick="stockAlertService.markReturnRead({{returnId}})">
+            Mark as read
+        </button>
+
+    </article>
+
+    {{/returnUpdates}}
+
+</section>

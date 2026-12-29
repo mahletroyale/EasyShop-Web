@@ -1,0 +1,62 @@
+<button type="button"
+        id="assistant-launcher"
+        class="assistant-launcher"
+        aria-expanded="false"
+        aria-controls="assistant-panel"
+        onclick="shoppingAssistant.open()">
+
+    <i class="fa-solid fa-wand-magic-sparkles"></i>
+    Ask EasyShop
+
+</button>
+
+<section id="assistant-panel"
+         class="assistant-panel"
+         aria-label="EasyShop shopping assistant"
+         hidden>
+
+    <div class="assistant-header">
+
+        <div>
+            <h3>Ask EasyShop</h3>
+            <p>Your personal shopping assistant</p>
+        </div>
+
+        <button type="button"
+                class="assistant-close"
+                aria-label="Close shopping assistant"
+                onclick="shoppingAssistant.close()">
+            &times;
+        </button>
+
+    </div>
+
+    <div id="assistant-messages"
+         class="assistant-messages"
+         role="log"
+         aria-live="polite">
+
+        <div class="assistant-message">
+            Hi! How can I help you find the right product today?
+        </div>
+
+    </div>
+
+    <form class="assistant-form"
+          onsubmit="shoppingAssistant.ask(event)">
+
+        <textarea id="assistant-question"
+                  placeholder="Ask me about our products..."
+                  aria-label="Your shopping question"
+                  maxlength="500"
+                  rows="2"
+                  required></textarea>
+
+        <button type="submit" id="assistant-send">
+            <i class="fa-solid fa-arrow-up"></i>
+            Send
+        </button>
+
+    </form>
+
+</section>

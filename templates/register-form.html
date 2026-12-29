@@ -1,0 +1,78 @@
+<div class="modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Create your account</h5>
+
+                <button type="button"
+                        class="btn-close"
+                        onclick="hideModalForm()"
+                        aria-label="Close">
+                </button>
+            </div>
+
+            <form onsubmit="registerAccount(event)">
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label for="register-username">Username</label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="register-username"
+                               autocomplete="username"
+                               minlength="3"
+                               maxlength="50"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="register-password">Password</label>
+
+                        <input type="password"
+                               class="form-control"
+                               id="register-password"
+                               autocomplete="new-password"
+                               minlength="12"
+                               required>
+
+                        <small>Use at least 12 characters.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="confirm-password">Confirm password</label>
+
+                        <input type="password"
+                               class="form-control"
+                               id="confirm-password"
+                               autocomplete="new-password"
+                               required>
+                    </div>
+
+                    <p id="register-message" role="status"></p>
+
+                    <button type="submit"
+                            id="register-button"
+                            class="header-sign-in w-100">
+                        Create account
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div class="modal-footer">
+                Already have an account?
+
+                <button type="button"
+                        class="header-button"
+                        onclick="showLoginForm()">
+                    Sign in
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

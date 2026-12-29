@@ -1,20 +1,54 @@
 {{#products}}
-<div class="product">
-    <div>
-        <h4>{{name}}</h4>
-        <div class="photo">
-            <img src="./images/products/{{imageUrl}}" alt=""
-                 onclick="showImageDetailForm(`{{name}}`,'/images/products/{{imageUrl}}')"
-            >
-          <h4 class="price">${{price}}</h4>
-        </div>
-        <div>
-            <p>{{description}}</p>
+
+<article class="product">
+
+    <!-- Display the product image -->
+    <button type="button"
+            class="product-image-button"
+            aria-label="View product image"
+            onclick="showImageDetailForm(this.closest('.product').querySelector('.product-name').textContent, this.querySelector('img').getAttribute('src'))">
+
+        <img src="images/products/{{imageUrl}}"
+             alt=""
+             loading="lazy">
+
+    </button>
+
+    <!-- Display the product information -->
+    <div class="product-info">
+
+        <h4 class="product-name">{{name}}</h4>
+
+        <div class="product-meta">
+
+            <span class="price">${{priceDisplay}}</span>
+
+            <span class="stock-status {{stockClass}}">
+                {{stockLabel}}
+            </span>
+
         </div>
 
+        <p class="product-description">
+            {{description}}
+        </p>
+
     </div>
-    <div class="add-button">
-        <button class="btn btn-success" onclick="cartService.addToCart({{productId}})">Add to Cart</button>
+
+    <!-- Allow customers to purchase or subscribe based on availability -->
+    <div class="product-actions">
+
+        <button type="button"
+                class="btn {{cartButtonClass}} w-100"
+                {{cartDisabled}}
+                onclick="handleProductAction({{productId}}, {{inStock}})">
+
+            {{cartLabel}}
+
+        </button>
+
     </div>
-</div>
+
+</article>
+
 {{/products}}

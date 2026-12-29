@@ -1,0 +1,57 @@
+<div class="modal">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5>Request a return</h5>
+
+                <button type="button"
+                        class="btn-close"
+                        onclick="hideModalForm()"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+            <form onsubmit="returnService.submitRequest(event)">
+
+                <div class="modal-body">
+
+                    <h4>{{name}}</h4>
+
+                    <p>Quantity: {{quantity}}</p>
+
+                    <label for="return-reason">
+                        Why are you returning this item?
+                    </label>
+
+                    <textarea id="return-reason"
+                              class="form-control mt-2"
+                              rows="4"
+                              maxlength="500"
+                              required></textarea>
+
+                    <p id="return-message" role="status"></p>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="submit"
+                            id="return-submit"
+                            class="header-sign-in">
+                        Submit request
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

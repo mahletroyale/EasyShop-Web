@@ -1,0 +1,44 @@
+<section class="cart-products">
+
+    <h1>Return items</h1>
+
+    <p>Order #{{orderId}}</p>
+
+    <p><strong>Return deadline:</strong> {{returnDeadline}}</p>
+
+    {{#items}}
+
+    <article class="shopping-bag-item">
+
+        <img src="images/products/{{imageUrl}}"
+             class="cart-product-image"
+             alt="">
+
+        <div class="cart-product-details">
+
+            <h4>{{name}}</h4>
+
+            <p>Purchased quantity: {{quantity}}</p>
+
+            <p>Status: <strong>{{returnStatus}}</strong></p>
+
+        </div>
+
+        <button type="button"
+                class="header-sign-in"
+                {{returnDisabled}}
+                onclick="returnService.showRequestForm({{orderLineItemId}})">
+            {{returnLabel}}
+        </button>
+
+    </article>
+
+    {{/items}}
+
+    <button type="button"
+            class="header-button"
+            onclick="orderService.loadOrderHistory()">
+        Back to orders
+    </button>
+
+</section>

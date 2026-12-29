@@ -1,27 +1,88 @@
+<div id="links">
+    <a href="#" onclick="loadHome(); return false;">
+        <img src="images/easyshop-brand-logo.png"
+             alt="EasyShop logo">
+    </a>
+    <button type="button"
+            class="header-button shop-nav-button"
+            onclick="loadHome()">
+        Shop
+    </button>
+</div>
 
 {{#loggedin}}
-<div id="links">
-    <img src="/images/logo.svg" alt="easyshop logo">
-    <a href="#" onclick="loadHome()">Home</a>
-    <a href="#" onclick="editProfile()">Profile</a>
-    <a href="#" onclick="showCart()">View Cart</a>
-</div>
 
-<div>
-    Welcome&nbsp;<span style="font-weight: bold">{{username}}</span>&nbsp;|&nbsp;<a href="#" onclick="userService.logout();return false;">logout</a>
-    <div class="cart" onclick="showCart()">
+<div class="header-actions">
+
+    <span class="welcome-message">
+        Hi, {{username}}
+    </span>
+
+    <button type="button"
+            class="header-button {{adminVisibility}}"
+            onclick="adminService.loadDashboard()">
+        <i class="fa-solid fa-chart-simple"></i>
+        Admin
+    </button>
+
+    <button type="button"
+            class="header-button"
+            onclick="orderService.loadOrderHistory()">
+        <i class="fa-solid fa-receipt"></i>
+        Orders
+    </button>
+
+    <button type="button"
+            class="header-button"
+            onclick="editProfile()">
+        <i class="fa-regular fa-user"></i>
+        Profile
+    </button>
+
+    <button type="button"
+            class="header-button"
+            onclick="showCart()">
         <i class="fa-solid fa-cart-shopping"></i>
-        <div id="cart-items">0</div>
-    </div>
-</div>
-{{/loggedin}}
-{{#loggedout}}
-<div id="links">
-    <img src="/images/logo.svg" alt="easyshop logo">
-    <a href="#" onclick="loadHome()">Home</a>
+        Cart
+        <span id="cart-items">0</span>
+    </button>
+
+    <button type="button"
+            class="header-button"
+            aria-label="Stock notifications"
+            onclick="stockAlertService.loadAlertsPage()">
+        <i class="fa-regular fa-bell"></i>
+        <span id="stock-alert-count"
+              class="notification-count">0</span>
+    </button>
+
+    <button type="button"
+            class="header-button"
+            onclick="userService.logout()">
+        Sign out
+    </button>
+
 </div>
 
-<div>
-    <a href="#"  onclick="showLoginForm();return false;">login</a>
+{{/loggedin}}
+
+{{#loggedout}}
+
+<div class="header-actions">
+
+    <button type="button"
+            class="header-button"
+            onclick="showLoginForm()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        Cart
+    </button>
+
+    <button type="button"
+            class="header-sign-in"
+            onclick="showLoginForm()">
+        Sign in
+    </button>
+
 </div>
+
 {{/loggedout}}

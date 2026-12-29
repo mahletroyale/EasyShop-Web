@@ -1,0 +1,66 @@
+<aside class="recommendation-panel">
+
+    <div class="recommendation-heading">
+
+        <div>
+
+            <p class="text-success">✓ Added to your bag</p>
+
+            <h3 {{recommendationHeadingHidden}}>
+                Pairs well with
+            </h3>
+
+        </div>
+
+        <button type="button"
+                class="btn-close"
+                onclick="recommendationService.close()"
+                aria-label="Close recommendations">
+        </button>
+
+    </div>
+
+    <!-- Display complementary products only when available -->
+    {{#products}}
+
+    <article class="recommended-product">
+
+        <img src="images/products/{{imageUrl}}" alt="">
+
+        <div>
+
+            <h4>{{name}}</h4>
+
+            <p>{{priceDisplay}}</p>
+
+            <button type="button"
+                    class="header-button"
+                    onclick="recommendationService.addRecommended({{productId}}, this)">
+                + Add to bag
+            </button>
+
+        </div>
+
+    </article>
+
+    {{/products}}
+
+    <!-- Allow customers to proceed directly to checkout -->
+    <button type="button"
+            class="header-sign-in w-100"
+            onclick="recommendationService.close(); orderService.loadCheckout()">
+
+        Continue to Checkout
+
+    </button>
+
+    <!-- Allow customers to continue browsing -->
+    <button type="button"
+            class="header-button w-100"
+            onclick="recommendationService.close()">
+
+        Continue shopping
+
+    </button>
+
+</aside>

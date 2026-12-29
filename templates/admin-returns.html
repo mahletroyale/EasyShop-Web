@@ -1,0 +1,148 @@
+<section class="admin-dashboard">
+
+    <h1>Return Management</h1>
+
+    <button type="button"
+            class="header-button"
+            onclick="adminService.loadDashboard()">
+        &larr; Back to Inventory
+    </button>
+
+    <div class="admin-stats">
+
+        <div class="admin-stat">
+            <p>Total Requests</p>
+            <h2>{{returnCount}}</h2>
+        </div>
+
+        <div class="admin-stat">
+            <p>Pending Review</p>
+            <h2>{{pendingCount}}</h2>
+        </div>
+
+        <div class="admin-stat">
+            <p>Approved</p>
+            <h2>{{approvedCount}}</h2>
+        </div>
+
+        <div class="admin-stat">
+            <p>Rejected</p>
+            <h2>{{rejectedCount}}</h2>
+        </div>
+
+    </div>
+
+    <section class="admin-section">
+
+        <h3>Customer Return Requests</h3>
+
+        <p id="return-admin-message" role="status"></p>
+
+        <p class="text-muted">
+            Approval automatically records a simulated refund
+            for the original purchase amount.
+        </p>
+
+        <p>{{emptyMessage}}</p>
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+                <tr>
+                    <th>Request</th>
+                    <th>Product Details</th>
+                    <th>Reason</th>
+                    <th>Requested On</th>
+                    <th>Refund Amount</th>
+                    <th>Status</th>
+                    <th>Decision</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                {{#returns}}
+
+                <tr>
+
+                    <td>#{{returnId}}</td>
+
+                    <td style="min-width: 240px;">
+
+                        <div class="d-flex align-items-start gap-3">
+
+                            <img src="images/products/{{productImageUrl}}"
+                                 alt=""
+                                 style="width: 64px;
+                                        height: 64px;
+                                        object-fit: cover;
+                                        border-radius: 8px;
+                                        flex-shrink: 0;"
+                                 onerror="this.onerror=null;this.src='images/products/no-image.jpg';">
+
+                            <div>
+                                <strong class="return-product-name"></strong>
+
+                                <p class="small text-muted return-product-description mb-1"></p>
+
+                                <small>Quantity: {{quantityDisplay}}</small>
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td class="return-reason"></td>
+
+                    <td>{{requestDateDisplay}}</td>
+
+                    <td>
+                        <strong>{{refundAmountDisplay}}</strong>
+
+                        <div class="small text-muted">
+                            {{refundMessage}}
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="return-badge {{statusClass}}">
+                            {{status}}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <div class="admin-return-actions {{reviewVisibility}}">
+
+                            <button type="button"
+                                    class="admin-approve"
+                                    {{approveDisabled}}
+                                    onclick="adminService.reviewReturn({{returnId}}, 'APPROVED')">
+                                Approve
+                            </button>
+
+                            <button type="button"
+                                    class="admin-reject"
+                                    onclick="adminService.reviewReturn({{returnId}}, 'REJECTED')">
+                                Reject
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {{/returns}}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</section>

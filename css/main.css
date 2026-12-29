@@ -199,4 +199,9 @@ main > .content-form .cart-item
 {
     margin-bottom: 2px !important;
 }
-
+/* Adjust the size of our new EasyShop logo */
+header img[src*="easyshop-brand-logo"] {
+    width: 220px;
+    height: auto;
+    object-fit: contain;
+}
