@@ -64,6 +64,11 @@ class UserService {
     {
         return this.currentUser.token !== undefined;
     }
+    isAdmin()
+    {
+        return this.isLoggedIn() &&
+            this.currentUser.role === "ROLE_ADMIN";
+    }
 
     getCurrentUser()
     {
@@ -72,37 +77,30 @@ class UserService {
 
     setHeaderLogin()
     {
+        document.body.classList.toggle("admin-mode", this.isAdmin());
         const user = {
-                username: this.getUserName(),
-                loggedin: this.isLoggedIn(),
-                loggedout: !this.isLoggedIn()
-            };
+            username: this.getUserName(),
+            loggedin: this.isLoggedIn(),
+            loggedout: !this.isLoggedIn(),
+            adminVisibility: this.isAdmin() ? "" : "d-none"
+        };
 
         templateBuilder.build('header', user, 'header-user');
     }
 
-    register (username, password, confirm)
+    // Send the customer's registration information to the backend
+    register(username, password, confirm)
     {
         const url = `${config.baseUrl}/register`;
-        const register = {
+
+        const newUser = {
             username: username,
             password: password,
             confirmPassword: confirm,
-            role: 'USER'
+            role: "USER"
         };
 
-        axios.post(url, register)
-             .then(response => {
-                 console.log(response.data)
-             })
-            .catch(error => {
-
-                const data = {
-                    error: "User registration failed."
-                };
-
-                templateBuilder.append("error", data, "errors")
-            });
+        return axios.post(url, newUser);
     }
 
     login (username, password)
@@ -117,6 +115,7 @@ class UserService {
             .then(response => {
                 this.saveUser(response.data)
                 this.setHeaderLogin();
+
 
                 axios.defaults.headers.common = {'Authorization': `Bearer ${this.currentUser.token}`}
                 productService.enableButtons();
@@ -133,13 +132,31 @@ class UserService {
 
     logout()
     {
-        localStorage.removeItem('user');
-        axios.defaults.headers.common = {'Authorization': `bearer ${this.currentUser.token}`}
+        localStorage.removeItem("user");
+
+        delete axios.defaults.headers.common.Authorization;
+
         this.currentUser = {};
+
+        cartService.resetCart();
 
         this.setHeaderLogin();
 
         productService.enableButtons();
+
+        loadHome();
+
+        if (typeof shoppingAssistant !== "undefined" && shoppingAssistant)
+        {
+            try
+            {
+                shoppingAssistant.reset();
+            }
+            catch (error)
+            {
+                console.error("Unable to reset assistant.");
+            }
+        }
     }
 
 }

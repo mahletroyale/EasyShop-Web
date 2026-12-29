@@ -1,0 +1,77 @@
+<section class="receipt-card">
+
+    <div class="receipt-heading">
+        <img src="images/easyshop-brand-logo.png" alt="EasyShop">
+
+        <h1>Order confirmed!</h1>
+        <p>Thank you for shopping with EasyShop.</p>
+    </div>
+
+    <hr>
+
+    <p><strong>Order number:</strong> #{{orderId}}</p>
+    <p><strong>Order date:</strong> {{orderDate}}</p>
+    <p><strong>Return deadline:</strong> {{returnDeadline}}</p>
+
+    <h3>Shipping address</h3>
+
+    <p>
+        {{address}}<br>
+        {{city}}, {{state}} {{zip}}
+    </p>
+
+    <table class="table">
+
+        <thead>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        {{#lines}}
+
+        <tr>
+            <td>{{name}}</td>
+            <td>{{quantity}}</td>
+            <td>{{salesPrice}}</td>
+            <td>{{lineTotal}}</td>
+        </tr>
+
+        {{/lines}}
+
+        </tbody>
+
+    </table>
+
+    <div class="summary-row">
+        <span>Shipping</span>
+        <strong>{{shipping}}</strong>
+    </div>
+
+    <div class="summary-row">
+        <h3>Order total</h3>
+        <h3>{{total}}</h3>
+    </div>
+
+    <p>Demo order — no payment collected.</p>
+
+    <div class="receipt-actions">
+        <button type="button"
+                class="header-sign-in"
+                onclick="window.print()">
+            Print receipt
+        </button>
+
+        <button type="button"
+                class="header-button"
+                onclick="loadHome()">
+            Continue shopping
+        </button>
+    </div>
+
+</section>

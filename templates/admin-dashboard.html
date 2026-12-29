@@ -1,0 +1,116 @@
+<section class="admin-dashboard">
+
+    <h1>Admin Dashboard</h1>
+    <button type="button"
+            class="header-button"
+            onclick="adminService.loadReturns()">
+        <i class="fa-solid fa-rotate-left"></i>
+        Manage Returns
+    </button>
+
+    <div class="admin-stats">
+
+        <div class="admin-stat">
+            <p>Total Products</p>
+            <h2>{{productCount}}</h2>
+        </div>
+
+        <div class="admin-stat">
+            <p>In Stock</p>
+            <h2>{{inStockCount}}</h2>
+        </div>
+
+        <div class="admin-stat">
+            <p>Out of Stock</p>
+            <h2>{{outOfStockCount}}</h2>
+        </div>
+
+        <div class="admin-stat">
+            <p>Low Stock</p>
+            <h2>{{lowStockCount}}</h2>
+        </div>
+
+    </div>
+
+    <section class="admin-section">
+
+        <h3>Inventory Management</h3>
+        <div class="admin-filters">
+            <p id="admin-filter-result" class="text-muted" role="status"></p>
+
+            <input type="search"
+                   id="admin-search"
+                   class="form-control"
+                   placeholder="Search products..."
+                   aria-label="Search inventory"
+                   oninput="adminService.filterInventory()">
+
+            <select id="admin-stock-filter"
+                    class="form-select"
+                    aria-label="Filter by availability"
+                    onchange="adminService.filterInventory()">
+
+                <option value="">All products</option>
+                <option value="In stock">In stock</option>
+                <option value="Low stock">Low stock</option>
+                <option value="Out of stock">Out of stock</option>
+
+            </select>
+
+        </div>
+
+        <p id="admin-message" role="status"></p>
+
+        <div class="table-responsive">
+
+            <table class="table">
+
+                <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th>Stock Quantity</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                {{#products}}
+
+                <tr>
+                    <td>{{name}}</td>
+                    <td>{{priceDisplay}}</td>
+                    <td>{{stockStatus}}</td>
+
+                    <td>
+                        <input type="number"
+                               class="form-control admin-stock-input"
+                               id="stock-{{productId}}"
+                               aria-label="Stock quantity"
+                               min="0"
+                               step="1"
+                               value="{{stock}}">
+                    </td>
+
+                    <td>
+                        <button type="button"
+                                class="header-sign-in"
+                                onclick="adminService.updateStock({{productId}})">
+                            Save
+                        </button>
+                    </td>
+                </tr>
+
+                {{/products}}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</section>

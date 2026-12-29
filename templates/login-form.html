@@ -1,27 +1,57 @@
 <div id="login-form" class="modal">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
+
       <div class="modal-header">
-        <h5 class="modal-title" >Login</h5>
-        <button type="button" class="btn-close" onclick="hideModalForm()" data-bs-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true"></span>
+        <h5 class="modal-title">Sign in</h5>
+
+        <button type="button"
+                class="btn-close"
+                onclick="hideModalForm()"
+                aria-label="Close">
         </button>
       </div>
+
       <div class="modal-body">
+
         <div class="form-floating mb-3">
-          <input type="text" class="form-control" id="username" placeholder="username">
+          <input type="text"
+                 class="form-control"
+                 id="username"
+                 placeholder="Username"
+                 autocomplete="username">
+
           <label for="username">Username</label>
         </div>
+
         <div class="form-floating mb-3">
-          <input type="password" class="form-control" id="password" placeholder="password">
+          <input type="password"
+                 class="form-control"
+                 id="password"
+                 placeholder="Password"
+                 autocomplete="current-password">
+
           <label for="password">Password</label>
         </div>
+
+        <button type="button"
+                class="header-sign-in w-100"
+                onclick="login()">
+          Sign in
+        </button>
+
       </div>
+
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" onclick="hideModalForm()">Cancel</button>
-        <button type="button" class="btn btn-primary" onclick="login()">Login</button>
+        New to EasyShop?
+
+        <button type="button"
+                class="header-button"
+                onclick="showRegisterForm()">
+          Create an account
+        </button>
       </div>
+
     </div>
   </div>
-
 </div>

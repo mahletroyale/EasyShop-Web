@@ -1,0 +1,121 @@
+<div class="cart-layout">
+
+    <section class="cart-products">
+
+        <h1>Checkout</h1>
+
+        <h3>Shipping information</h3>
+
+        <p>
+            {{firstName}} {{lastName}}<br>
+            {{address}}<br>
+            {{city}}, {{state}} {{zip}}
+        </p>
+
+        <button type="button"
+                class="header-button"
+                onclick="editProfile()">
+            Edit shipping information
+        </button>
+
+        <p class="text-danger">{{shippingMessage}}</p>
+
+        <hr>
+
+        <h3>Review your order</h3>
+
+        <p id="checkout-update-message" role="status">
+            {{updateMessage}}
+        </p>
+
+        <p class="cart-empty">{{emptyMessage}}</p>
+
+        {{#items}}
+
+        <div class="shopping-bag-item">
+
+            <img src="images/products/{{imageUrl}}"
+                 class="cart-product-image"
+                 alt="">
+
+            <div class="cart-product-details">
+
+                <h4>{{name}}</h4>
+
+                <p>{{unitPrice}} each</p>
+
+                <div class="quantity-controls">
+
+                    <button type="button"
+                            class="checkout-item-action"
+                            aria-label="Decrease quantity"
+                            {{decreaseDisabled}}
+                            onclick="orderService.changeCheckoutQuantity({{productId}}, {{decreaseQuantity}})">
+                        −
+                    </button>
+
+                    <span>{{quantity}}</span>
+
+                    <button type="button"
+                            class="checkout-item-action"
+                            aria-label="Increase quantity"
+                            {{increaseDisabled}}
+                            onclick="orderService.changeCheckoutQuantity({{productId}}, {{increaseQuantity}})">
+                        +
+                    </button>
+
+                </div>
+
+                <button type="button"
+                        class="header-button checkout-item-action"
+                        {{removeDisabled}}
+                        onclick="orderService.changeCheckoutQuantity({{productId}}, 0)">
+                    Remove
+                </button>
+
+            </div>
+
+            <strong class="cart-line-total">
+                {{lineTotal}}
+            </strong>
+
+        </div>
+
+        {{/items}}
+
+    </section>
+
+    <aside class="cart-summary">
+
+        <h3>Order Summary</h3>
+
+        <p>Items: {{itemCount}}</p>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <strong>{{subtotal}}</strong>
+        </div>
+
+        <p class="text-muted">
+            Demo checkout — no payment will be collected.
+        </p>
+
+        <button type="button"
+                id="place-order-button"
+                class="header-sign-in w-100"
+                {{placeDisabled}}
+                onclick="orderService.placeOrder()">
+            Place Order
+        </button>
+
+        <p id="checkout-message" role="status"></p>
+
+        <button type="button"
+                class="header-button"
+                onclick="showCart()">
+            Back to shopping bag
+        </button>
+
+    </aside>
+
+</div>

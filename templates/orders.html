@@ -1,0 +1,39 @@
+<h1>My Orders</h1>
+
+<p>{{emptyMessage}}</p>
+
+{{#orders}}
+
+<article class="order-history-card">
+
+    <div>
+        <h3>Order #{{orderId}}</h3>
+
+        <p>Placed on {{orderDate}}</p>
+
+        <p>Return by: {{returnDeadline}}</p>
+    </div>
+
+    <div class="order-history-actions">
+
+        <strong>{{orderTotal}}</strong>
+
+        <button type="button"
+                class="header-sign-in"
+                onclick="orderService.viewReceipt({{orderId}})">
+            View receipt
+        </button>
+
+        <button type="button"
+                class="header-button"
+                onclick="returnService.loadOrder({{orderId}})">
+            Returns
+        </button>
+
+    </div>
+
+    </div>
+
+</article>
+
+{{/orders}}

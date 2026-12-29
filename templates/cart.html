@@ -1,16 +1,104 @@
+<div class="cart-layout">
 
-<div class="filter-box">
-  &nbsp;
+  <section class="cart-products">
+
+    <div class="cart-heading">
+      <h1>Shopping Bag</h1>
+
+      <button type="button"
+              class="header-button"
+              {{clearDisabled}}
+              onclick="cartService.clearCart()">
+        Clear bag
+      </button>
+    </div>
+
+    <p class="cart-empty">{{emptyMessage}}</p>
+
+    {{#items}}
+
+    <!-- Display each product in the customer's shopping bag -->
+    <article class="shopping-bag-item">
+
+      <img src="images/products/{{imageUrl}}"
+           alt=""
+           class="cart-product-image">
+
+      <div class="cart-product-details">
+
+        <h4>{{name}}</h4>
+
+        <p>{{unitPrice}} each</p>
+
+        <!-- Allow customers to change the product quantity -->
+        <div class="quantity-controls">
+
+          <button type="button"
+                  {{decreaseDisabled}}
+                  onclick="cartService.updateQuantity({{productId}}, {{decreaseQuantity}})">
+            −
+          </button>
+
+          <span>{{quantity}}</span>
+
+          <button type="button"
+                  {{increaseDisabled}}
+                  onclick="cartService.updateQuantity({{productId}}, {{increaseQuantity}})">
+            +
+          </button>
+
+        </div>
+
+        <!-- Allow customers to remove individual products -->
+        <button type="button"
+                class="header-button"
+                {{removeDisabled}}
+                onclick="cartService.updateQuantity({{productId}}, 0)">
+          Remove
+        </button>
+
+      </div>
+
+      <strong class="cart-line-total">
+        {{lineTotal}}
+      </strong>
+
+    </article>
+
+    {{/items}}
+
+  </section>
+
+  <!-- Display the order summary -->
+  <aside class="cart-summary">
+
+    <h3>Order Summary</h3>
+
+    <p>Items: {{itemCount}}</p>
+
+    <div class="summary-row">
+
+      <span>Subtotal</span>
+
+      <strong>{{subtotal}}</strong>
+
+    </div>
+
+    <!-- Allow customers to proceed to checkout -->
+    <button type="button"
+            class="header-sign-in w-100 mb-3"
+            {{clearDisabled}}
+            onclick="orderService.loadCheckout()">
+      Proceed to Checkout
+    </button>
+
+    <!-- Allow customers to return to the storefront -->
+    <button type="button"
+            class="header-button w-100"
+            onclick="loadHome()">
+      Continue shopping
+    </button>
+
+  </aside>
 
 </div>
-<div id="content" class="content-form">
-  <div class="cart-header">
-    <h1>Cart</h1>
-    <button class="btn btn-danger" onclick="clearCart()">Clear</button>
-  </div>
-<div id="cart-item-list">
-</div>
-
-</div>
-
-
