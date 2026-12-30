@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Respect customers who prefer reduced motion
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
         {
+            text.textContent = slogans[0];
             return;
         }
 
@@ -70,9 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (letterIndex === 0)
                 {
                     deleting = false;
-
                     sloganIndex = (sloganIndex + 1) % slogans.length;
-
                     timer = setTimeout(type, 350);
                 }
                 else
@@ -83,6 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         pauseButton.hidden = false;
+        pauseButton.textContent = "Pause animation";
 
         pauseButton.onclick = () => {
 
@@ -90,13 +90,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
             clearTimeout(timer);
 
-            pauseButton.textContent = paused
-                ? "Resume animation"
-                : "Pause animation";
+            if (paused)
+            {
+                // Display the complete slogan when paused
+                const slogan = slogans[sloganIndex];
 
-            text.classList.toggle("is-typing", !paused);
+                text.textContent = slogan;
+                letterIndex = slogan.length;
+                deleting = true;
 
-            if (!paused) type();
+                pauseButton.textContent = "Resume animation";
+                text.classList.remove("is-typing");
+            }
+            else
+            {
+                // Resume from the complete slogan
+                pauseButton.textContent = "Pause animation";
+                text.classList.add("is-typing");
+
+                timer = setTimeout(type, 2200);
+            }
         };
 
         type();
