@@ -158,9 +158,3 @@ The backend passed 47 automated tests with zero failures or errors.
 EasyShop is an educational demonstration. Payments, shipping, and
 refunds are simulated. Product imagery is illustrative, and the
 application is intended for local development rather than production use.
-
-## Author
-
-**Mahlet Ayele**
-
-[GitHub Profile](https://github.com/mahletroyale)
